@@ -48,8 +48,7 @@
 <form method="post" class="grid gap-3 min-w-0" action="{{ url('timer/'.$active->id.'/'.($active->paused_at?'resume':'break')) }}">
 @csrf
 @unless($onBreak)
-<details class="min-w-0">
-<summary class="cursor-pointer text-indigo-600">Break details (optional)</summary>
+<div class="grid min-w-0 gap-2 min-[480px]:grid-cols-[7fr_13fr]">
 <select class="field" name="category" aria-label="Break type">
 <option value="">No category</option>
 @foreach(App\Models\TimeBreak::CATEGORIES as $type)
@@ -57,7 +56,7 @@
 @endforeach
 </select>
 <input class="field" name="notes" maxlength="255" aria-label="Break note" placeholder="Optional note">
-</details>
+</div>
 @endunless
 <div class="timer-actions">
 @if($active->paused_at)

@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--ink:#050a1c;--muted:#637492;--line:#dfe6f1;--side:clamp(235px,19vw,320px)}
+html body{margin:0;font:15px/1.5 'DM Sans','Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(circle at 90% 9%,#d9f2fc,transparent 30%),radial-gradient(circle at 20% 12%,#e6e8fc,transparent 26%),#f7f9fc fixed}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+aside,.intro{position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;overflow:auto}
+aside{width:var(--side);background:#ffffffcf;border-right:1px solid var(--line);padding:32px 20px 20px;gap:42px}
+.brand{display:flex;align-items:center;font-size:23px;font-weight:800;letter-spacing:-1px}
+.brand b,.eyebrow{color:#5145ff}
+.brand span,.tile{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;margin-right:13px;background:#10172b;color:white;box-shadow:0 7px 16px #10172b20}
+aside .brand{padding-left:10px}
+aside nav a,aside nav button{display:flex;gap:13px;align-items:center;padding:13px 15px;color:#485771;font-weight:700;border-radius:14px;width:100%;margin-bottom:6px}
+nav form{border-top:1px solid var(--line);padding-top:12px}
+aside nav a:hover,aside nav button:hover,.soft{background:#edf2fa}
+aside nav [aria-current],aside nav [aria-current]:hover{background:#10172b;color:white;box-shadow:0 9px 16px #10172b1c}
+.blue{background:radial-gradient(circle at 95% 0,#ffffff18 0 52px,transparent 53px),linear-gradient(145deg,#5145ee,#0da5e6);color:white}
+.identity{margin-top:auto;padding:20px;border-radius:19px;font-size:13px}
+.identity strong{font-size:17px;margin-top:6px}
+.identity small{font-weight:800;letter-spacing:1px}
+.workspace{margin-left:var(--side);padding:clamp(22px,3vw,54px)}
+.page{max-width:1380px;margin:auto}
+body h1,body h2{font-weight:750;line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
+body h1{font-size:clamp(30px,2.55vw,44px);margin:6px 0 10px}
+body h2{font-size:21px;margin-bottom:8px}
+p,header{color:var(--muted)}
+header h1{color:var(--ink)}
+header{margin-bottom:28px;font-size:16px}
+.panel,.metric{border-radius:25px;padding:clamp(20px,2vw,34px);box-shadow:0 18px 48px -20px #25385a30;min-width:0}
+.panel{background:#ffffffee;border:1px solid var(--line)}
+.metric strong{display:block;font-size:clamp(24px,2vw,36px);letter-spacing:-1px;margin:5px 0}
+.metric small{opacity:.8;font-size:13px}
+.dark{background:var(--ink);color:white}
+.field{display:block;width:100%;min-width:0;margin-top:7px;background:white;color:var(--ink);font-size:16px;font-weight:400;border:1px solid #dce4ef;border-radius:14px;padding:13px 15px}
+.field:focus{outline:3px solid #e8eaff;border-color:#938fff}
+label{display:block;color:#485771;font-size:14px;font-weight:700}
+.btn,.soft{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:15px;font-weight:700;font-size:16px}
+.btn{background:var(--ink);color:white;box-shadow:0 8px 16px #10172b15}
+.btn:hover,.soft:hover{background:#4338ca;color:white}
+[data-reveal]{position:absolute;right:0;top:0;height:100%;padding:0 15px;color:var(--muted)}
+.notice{border:1px solid;border-radius:16px;margin-bottom:18px;padding:14px 18px}
+.intro{width:50%;padding:7vh 5vw;justify-content:space-evenly;gap:40px;color:white;background:radial-gradient(circle at 10% 90%,#072f48,transparent 35%),radial-gradient(circle at 85% 12%,#1c204a,transparent 35%),#030718}
+.intro .brand span{background:white;color:var(--ink)}
+.intro .brand b,.intro .eyebrow{color:#a9b8ff}
+.intro h1{font-size:clamp(42px,4.2vw,84px);line-height:1.04;margin:25px 0 32px}
+.intro p{color:#cbd7ee;font-size:clamp(17px,1.3vw,23px);line-height:1.75}
+.step{padding:18px;border-radius:18px;border:1px solid #ffffff23;background:#ffffff0c;color:#bccce4;font-size:14px}
+.signin{margin-left:50%;min-height:100vh;display:grid;padding:32px;background:radial-gradient(circle at 60% 90%,#ede5fa,transparent 50%)}
+.signin .page{width:min(100%,490px)}
+.signin .panel{padding:clamp(24px,3vw,44px)}
+.signin h1{font-size:clamp(26px,2vw,34px)}
+.eyebrow,.intro .eyebrow{font-size:13px;letter-spacing:2.5px;font-weight:800}
+body dialog{margin:auto;border:0;border-radius:25px;width:min(94%,520px);background:transparent}
+dialog::backdrop{background:#07102577;backdrop-filter:blur(5px)}
+@media(max-width:900px){
+aside,.intro{position:static;width:auto;padding:18px;gap:16px}
+.identity,.intro>div{display:none}
+nav{display:flex;justify-content:space-between;gap:3px}
+aside nav a,aside nav button{font-size:13px;width:auto;padding:9px;margin:0;gap:4px}
+nav form{padding:0;border:0}
+.workspace,.signin{margin:0;padding:20px 14px;min-height:auto}
+.intro{align-items:center}
+}
+@media(max-width:540px){nav svg{display:none}aside nav a,aside nav button{padding:9px 6px}.metric{padding:14px}.metric strong{font-size:21px}.metric small{font-size:12px}}
+

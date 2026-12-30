@@ -203,9 +203,14 @@ class TrackerController extends Controller
         });
     }
 
-    public function delete(int $id)
+    public function delete(Request $request, int $id)
     {
         $this->entries()->completed()->findOrFail($id)->delete();
+
+        if ($request->input('return_to') === 'reports') {
+            return redirect()->to(url('reports').'?'.http_build_query($request->only('from', 'to', 'page')))
+                ->with('status', 'Entry deleted.');
+        }
 
         return redirect('/dashboard')->with('status', 'Entry deleted.');
     }
@@ -235,11 +240,15 @@ class TrackerController extends Controller
         }
         $from = $request->input('from', $month);
         $to = $request->input('to', $today);
-        $days = $this->totals($from, $to)->addSelect('entry_date')->groupBy('entry_date')->orderByDesc('entry_date')->get();
+        $days = $this->totals($from, $to)->addSelect('entry_date')->groupBy('entry_date')
+            ->orderByDesc('entry_date')->paginate(15)->withQueryString();
 
-        $sessions = $this->entries()->completed()->whereBetween('entry_date', [$from, $to])
-            ->with('breaks')->latest('entry_date')->latest('id')
-            ->simplePaginate(15)->withQueryString();
+        if ($days->currentPage() > $days->lastPage()) {
+            return redirect($days->url($days->lastPage()))->with('status', session('status'));
+        }
+
+        $sessions = $this->entries()->completed()->whereIn('entry_date', $days->pluck('entry_date'))
+            ->with('breaks')->latest('id')->get()->groupBy('entry_date');
 
         return view('reports', compact('cards', 'days', 'from', 'to', 'today', 'week', 'month', 'sessions'));
     }

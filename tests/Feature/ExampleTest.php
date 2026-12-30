@@ -32,7 +32,11 @@ class ExampleTest extends TestCase
         $this->get('/dashboard')->assertOk()->assertSee('2h 45m');
         $this->get('/reports')->assertOk()->assertSee('2.75 hrs');
         $this->get('/reports?from=2000-01-01&to=2000-01-02')->assertSee('No completed entries');
-        $this->delete('/entries/2')->assertRedirect();
+        $range = ['from' => today()->toDateString(), 'to' => today()->toDateString(), 'page' => 1];
+        $report = '/reports?'.http_build_query($range);
+        $this->get($report)->assertSee('Manual')->assertSee('Delete')->assertSee('entries/2/edit');
+        $this->delete('/entries/2', ['return_to' => 'reports'] + $range)->assertRedirect($report);
+        $this->get($report)->assertDontSee('Manual')->assertSee('1.50 hrs');
         $this->actingAs(User::factory()->create());
         $this->delete('/entries/1')->assertNotFound();
         $this->get('/reports')->assertDontSee('1.50 hrs');

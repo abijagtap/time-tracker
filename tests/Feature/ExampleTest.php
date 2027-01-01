@@ -11,6 +11,29 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_install_controls_are_available_on_login(): void
+    {
+        $this->get('/login')->assertOk()
+            ->assertSee('crossorigin="use-credentials" href="'.url('manifest.json').'?v=2"', false)
+            ->assertSee('src="'.url('pwa.js').'"', false)
+            ->assertSee('id="install-app"', false);
+    }
+
+    public function test_mobile_navigation_links_to_manual_entry(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (['profile', 'reports', 'dashboard'] as $page) {
+            $this->get('/'.$page)->assertOk()
+                ->assertSee('href="'.url('dashboard').'?add=1"', false)
+                ->assertSee('aria-current="page"', false);
+        }
+
+        $this->get('/dashboard?add=1')->assertOk()
+            ->assertSee('id="manual"', false)
+            ->assertSee('history.replaceState', false);
+    }
+
     public function test_session_and_tracking(): void
     {
         $this->get('/')->assertRedirect('/login');

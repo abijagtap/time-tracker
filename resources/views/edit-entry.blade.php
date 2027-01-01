@@ -21,10 +21,10 @@
 <option value="{{ $type }}" @selected(old('category',$entry->category)===$type)>{{ ucfirst($type) }}</option>
 @endforeach
 </select></label>
-<label>Description<input class="field" name="description" maxlength="255" value="{{ old('description',$entry->description) }}"></label>
+<label>Description<input class="field" name="description" placeholder="What did you work on?" maxlength="255" value="{{ old('description',$entry->description) }}"></label>
 @if($entry->is_manual)
 <label>Date<input class="field" type="date" required name="entry_date" max="{{ today()->toDateString() }}" value="{{ old('entry_date',$entry->entry_date) }}"></label>
-<label>Duration (HH:MM:SS)<input class="field" required name="duration" value="{{ old('duration',$clock($entry->duration_seconds)) }}"></label>
+<label>Duration (HH:MM:SS)<input class="field" required name="duration" placeholder="01:30:00" value="{{ old('duration',$clock($entry->duration_seconds)) }}"></label>
 @else
 <label>Started<input class="field" required name="start" type="datetime-local" step="1" value="{{ old('start',$entry->started_at->format($format)) }}"></label>
 <label>Ended<input class="field" required name="end" type="datetime-local" step="1" value="{{ old('end',$entry->ended_at->format($format)) }}"></label>
@@ -45,7 +45,7 @@
 </select></label>
 <label>From<input class="field" data-key="start" required type="datetime-local" step="1"></label>
 <label>Until<input class="field" data-key="end" required type="datetime-local" step="1"></label>
-<label>Notes<input class="field" data-key="notes" maxlength="255"></label>
+<label>Notes<input class="field" data-key="notes" placeholder="Optional break note" maxlength="255"></label>
 <div class="flex flex-wrap gap-3 items-center">
 <button type="button" class="text-indigo-600" data-split>Move remainder to pause</button>
 <button type="button" class="text-rose-600" data-remove>Remove</button>

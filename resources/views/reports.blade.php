@@ -25,7 +25,7 @@
 <a href="{{ url('reports').'?from='.$start.'&to='.$today }}">{{ $name }}</a>
 @endforeach
 </div>
-<form action="{{ url('reports') }}" class="flex flex-wrap gap-3 items-end mb-6">
+<form action="{{ url('reports') }}" class="report-range flex flex-wrap gap-3 items-end mb-6">
 <label>From<input class="field" type="date" required name="from" value="{{ $from }}"></label>
 <label>To<input class="field" type="date" required name="to" value="{{ $to }}"></label>
 <button class="btn">Apply range</button>

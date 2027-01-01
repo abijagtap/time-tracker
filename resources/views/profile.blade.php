@@ -9,9 +9,9 @@
 @method('PATCH')
 <div class="flex items-center"><span class="blue rounded-2xl grid place-items-center w-14 h-14 mr-4 font-bold text-xl shrink-0">{{ mb_strtoupper(mb_substr(auth()->user()->name,0,1)) }}</span>
 <div><h2>Personal information</h2><p>How you appear in Timefold.</p></div></div>
-<label>Full name<input class="field" name="name" required maxlength="255" value="{{ old('name',auth()->user()->name) }}"></label>
+<label>Full name<input class="field" name="name" placeholder="Your full name" required maxlength="255" value="{{ old('name',auth()->user()->name) }}"></label>
 <label>Contact<input type="tel" class="field" name="contact" maxlength="30" placeholder="Optional phone number" value="{{ old('contact',auth()->user()->contact) }}"></label>
-<label>Email address<input class="field" type="email" name="email" required value="{{ old('email',auth()->user()->email) }}"></label>
+<label>Email address<input class="field" type="email" name="email" placeholder="you@example.com" required value="{{ old('email',auth()->user()->email) }}"></label>
 <label>Gender<select class="field" name="gender">
 <option value="">Prefer not to say</option>
 @foreach(['Female','Male','Non-binary','Other'] as $choice)

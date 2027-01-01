@@ -5,7 +5,7 @@
 <div class="min-w-0">{{ today()->format('l, j F Y') }}
 <h1>Good to see you, {{ explode(' ', auth()->user()->name)[0] }}.</h1>
 <p>Here’s how you’ve spent your time today.</p></div>
-<button class="btn" onclick="document.getElementById('manual').showModal()">＋ Add time</button>
+<button class="btn desktop-add" onclick="document.getElementById('manual').showModal()">＋ Add time</button>
 </header>
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
 <div class="metric dark col-span-2 md:col-span-1">Today’s total<strong>{{ App\Models\TimeEntry::duration($entries->sum('duration_seconds')) }}</strong><small>{{ $entries->count() }} saved {{ Str::plural('session',$entries->count()) }}</small></div>
@@ -98,7 +98,7 @@ if (!onPause) setInterval(tick,500);
 <form method="post" action="{{ url('timer') }}" class="flex flex-col lg:flex-row gap-3 items-stretch">
 @csrf
 <input type="hidden" name="category" value="{{ $category }}">
-<input class="field flex-1" style="margin:0" aria-label="Timer description" name="description" maxlength="255" placeholder="What are you working on?">
+<input class="field flex-1" style="margin:0" aria-label="Timer description" name="description" maxlength="255" placeholder="{{ $category === 'study' ? 'e.g. Revise chapter 3' : 'e.g. Prepare weekly report' }}">
 <button class="btn whitespace-nowrap">▶ Start {{ ucfirst($category) }}</button>
 </form>
 @endif
@@ -117,7 +117,7 @@ if (!onPause) setInterval(tick,500);
 </section>
 @endforeach
 </div>
-<dialog id="manual">
+<dialog id="manual" aria-label="Manual entry">
 <form class="panel space-y-4" method="post" action="{{ url('entries') }}">
 @csrf
 <div class="flex justify-between"><h2>Manual entry</h2><button type="button" class="text-xl" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
@@ -131,17 +131,24 @@ if (!onPause) setInterval(tick,500);
 <label>{{ ucfirst($unit) }}<input class="field" required type="number" name="{{ $unit }}" min="0" max="{{ $max }}" value="{{ old($unit,0) }}"></label>
 @endforeach
 </div>
-<label>Description<input class="field" name="description" maxlength="255" placeholder="Optional" value="{{ old('description') }}"></label>
+<label>Description<input class="field" name="description" maxlength="255" placeholder="e.g. Review lecture notes (optional)" value="{{ old('description') }}"></label>
 <button class="btn w-full">+ Add time</button>
 </form>
 </dialog>
-@if(old('entry_date') !== null || old('hours') !== null)
-<script>document.getElementById('manual').showModal()</script>
+@if(old('entry_date') !== null || old('hours') !== null || request()->boolean('add'))
+<script>
+document.getElementById('manual').showModal();
+if (location.search.includes('add=')) {
+    const dashboardUrl = new URL(location.href);
+    dashboardUrl.searchParams.delete('add');
+    history.replaceState(history.state, '', dashboardUrl);
+}
+</script>
 @endif
 <section class="panel">
 <div class="flex justify-between"><h2>Today's log</h2><a class="font-bold text-indigo-600" href="{{ url('reports') }}">View reports →</a></div>
 @forelse($entries as $entry)
-<div class="flex flex-wrap items-center gap-2 sm:gap-4 py-5 border-t">
+<div class="log-row flex flex-wrap items-center gap-2 sm:gap-4 py-5 border-t">
 <span class="px-3 py-2 rounded-xl font-semibold {{ $entry->category==='study'?'bg-indigo-100 text-indigo-800':'bg-teal-100 text-teal-800' }}">{{ ucfirst($entry->category) }}</span>
 <div class="flex-1 min-w-0 break-words">{{ $entry->description }}<small class="block text-slate-500">{{ $entry->is_manual?'Manual':$entry->started_at->format('g:i A') }}</small></div>
 <strong title="{{ $entry->duration_seconds }} seconds">{{ App\Models\TimeEntry::duration($entry->duration_seconds) }}</strong>
@@ -154,7 +161,7 @@ if (!onPause) setInterval(tick,500);
 </div>
 @include('break-history', ['session' => $entry])
 @empty
-<p class="text-slate-500 py-6 text-center">No completed entries today. Save a timer or add time above.</p>
+<p class="text-slate-500 py-6 text-center">No completed entries today. Save a timer or tap Add time.</p>
 @endforelse
 </section>
 @endsection

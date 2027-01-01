@@ -8,8 +8,8 @@
 <h1>{{ $register?'Create your account':'Sign in to Timefold' }}</h1>
 <p>{{ $register?'Keep work and study sessions in one place.':'Your time dashboard is waiting.' }}</p>
 </header>
-@if($register)<label>Full name<input class="field" name="name" autocomplete="name" value="{{ old('name') }}" required></label>@endif
-<label>Email address<input class="field" type="email" name="email" autocomplete="email" value="{{ old('email') }}" required></label>
+@if($register)<label>Full name<input class="field" name="name" placeholder="Your full name" autocomplete="name" value="{{ old('name') }}" required></label>@endif
+<label>Email address<input class="field" type="email" name="email" placeholder="you@example.com" autocomplete="email" value="{{ old('email') }}" required></label>
 @include('password',['name'=>'password','label'=>$register?'Password (8+ characters)':'Password','current'=>!$register])
 @if($register)
 @include('password',['name'=>'password_confirmation','label'=>'Confirm password'])

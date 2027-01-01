@@ -50,14 +50,50 @@ label{display:block;color:#485771;font-size:14px;font-weight:700}
 .eyebrow,.intro .eyebrow{font-size:13px;letter-spacing:2.5px;font-weight:800}
 body dialog{margin:auto;border:0;border-radius:25px;width:min(94%,520px);background:transparent}
 dialog::backdrop{background:#07102577;backdrop-filter:blur(5px)}
+.app-heading{margin:0;color:inherit}
+.mobile-account,aside nav .quick-add,#install-app[hidden]{display:none}
+#install-app{display:block;margin:0 auto 16px;border:1px solid #c7d2fe;background:white;color:#4338ca;font-size:14px;padding:10px 18px;min-height:44px}
+#install-app:hover{background:#eef2ff}
+.field::placeholder{color:#708098}
+#manual{max-height:90dvh;overflow-y:auto}
+#manual [aria-label=Close]{width:44px;height:44px;margin:-8px;background:#edf2fa;border-radius:14px}
 @media(max-width:900px){
-aside,.intro{position:static;width:auto;padding:18px;gap:16px}
-.identity,.intro>div{display:none}
-nav{display:flex;justify-content:space-between;gap:3px}
-aside nav a,aside nav button{font-size:13px;width:auto;padding:9px;margin:0;gap:4px}
-nav form{padding:0;border:0}
-.workspace,.signin{margin:0;padding:20px 14px;min-height:auto}
-.intro{align-items:center}
+  html{scroll-padding:130px 0 100px}
+  aside,.intro{position:static;width:auto;padding:12px 16px;gap:10px}
+  aside{position:sticky;top:0;z-index:40;overflow:visible;background:#fffffff7;border:0;border-bottom:1px solid var(--line)}
+  .app-heading,.mobile-account{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  aside .brand{padding:0}
+  .brand{font-size:20px;gap:0}
+  .brand span{width:36px;height:36px;border-radius:12px;margin-right:8px}
+  .mobile-account a,.mobile-account button{display:grid;place-items:center;height:44px;border-radius:14px;font-weight:700}
+  .mobile-account a{width:44px;background:#eef2ff;color:#4338ca}
+  .mobile-account button{padding:0 14px;background:#10172b;color:white;font-size:13px}
+  .identity,.intro>div,aside nav form,body .desktop-add{display:none}
+  aside nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;background:white;border-top:1px solid var(--line);box-shadow:0 -6px 24px #10172b0a;padding-bottom:env(safe-area-inset-bottom)}
+  aside nav a,aside nav .quick-add{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 0;font-size:12px;margin:0;border-radius:0;min-height:68px}
+  aside nav [aria-current],aside nav [aria-current]:hover{color:#4338ca;background:#eef2ff;box-shadow:inset 0 3px #5145ff}
+  aside nav .quick-add svg{background:#4338ca;color:white;border-radius:9px;padding:3px;width:28px;height:28px;margin:-2px 0}
+  aside a[title]{padding-block:9px}
+  .workspace,.signin{margin:0;padding:20px 14px;min-height:auto}
+  .workspace{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .intro{align-items:center}
+  .page header{margin-bottom:20px;font-size:14px}
+  .page h1{font-size:26px}
+  .field{max-width:100%}
+  label{min-width:0}
 }
-@media(max-width:540px){nav svg{display:none}aside nav a,aside nav button{padding:9px 6px}.metric{padding:14px}.metric strong{font-size:21px}.metric small{font-size:12px}}
-
+@media(max-width:540px){
+  .metric{padding:14px}
+  .metric strong{font-size:21px}
+  .metric small{font-size:12px}
+  .report-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-range .field{padding-inline:6px}
+  .report-range button{grid-column:1/-1}
+  body .timer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body .timer-actions button{min-height:46px;width:100%}
+  body .timer-actions .btn{grid-column:1/-1}
+  .log-row{display:grid;grid-template-columns:auto 1fr auto}
+  .log-row>a,.log-row form button{display:grid;place-items:center;min-height:44px;padding:0 12px;background:#f7f9fc;border-radius:12px}
+  .log-row>a{grid-column:2;justify-self:end}
+  .log-row form{justify-self:end}
+}

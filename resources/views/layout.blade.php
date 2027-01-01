@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172b">
+<link rel="manifest" crossorigin="use-credentials" href="{{ url('manifest.json') }}?v=2">
+<link rel="icon" type="image/png" href="{{ asset('icons/timefold-192.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('icons/timefold-192.png') }}">
+<script src="{{ url('pwa.js') }}" defer></script>
 <title>@yield('title') · Timefold</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="{{ asset('timefold.css') }}">
+<link rel="stylesheet" href="{{ asset('timefold.css') }}?v=3">
 <style>
 .tf-alert{--tone:#be123c;--wash:#ffe4e9;--line-color:#fecdd6;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;grid-column:1/-1;margin-bottom:18px;padding:15px 12px 15px 16px;border-radius:18px;border:1px solid var(--line-color);background:linear-gradient(115deg,var(--wash) -80%,white 62%);box-shadow:0 8px 24px #1823450a;color:#475569;font-size:14px;line-height:1.5}
 .tf-alert[data-kind=timer]{--tone:#a45a05;--wash:#fff0cc;--line-color:#f6d898}
@@ -38,14 +43,28 @@
 <body>
 @php($user = auth()->user())
 @section('logo')
+<header class="app-heading">
 <a href="{{ url('/') }}" class="brand"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span>Time<b>fold</b></a>
+@auth
+<div class="mobile-account">
+<a href="{{ url('profile') }}" aria-label="Your profile">{{ mb_strtoupper(mb_substr($user->name,0,1)) }}</a>
+<form method="post" action="{{ url('logout') }}">@csrf<button>Logout</button></form>
+</div>
+@endauth
+</header>
 @endsection
 @auth
-<aside @if($navTimer) class="max-[900px]:sticky max-[900px]:top-0 z-20 backdrop-blur-md" @endif>
+<aside>
 @yield('logo')
-<nav>
+<nav aria-label="Main">
 @foreach(['dashboard'=>'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','reports'=>'M4 20V9m8 11V4m8 16V12','profile'=>'M3 21a9 9 0 0 1 18 0 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0'] as $link=>$path)
-<a href="{{ url($link) }}" @if(request()->is($link)) aria-current="page" @endif><svg><path d="{{ $path }}"/></svg>{{ ucfirst($link) }}</a>
+<a href="{{ url($link) }}" @if(request()->is($link)) aria-current="page" @endif><svg aria-hidden="true"><path d="{{ $path }}"/></svg>{{ ucfirst($link) }}</a>
+@if($link === 'dashboard')
+<a class="quick-add" href="{{ url('dashboard') }}?add=1" aria-haspopup="dialog"
+   @if(request()->is('dashboard')) onclick="event.preventDefault(); document.getElementById('manual').showModal()" @endif>
+    <svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add time
+</a>
+@endif
 @endforeach
 <form method="post" action="{{ url('logout') }}">@csrf<button><svg><path d="M10 4H4v16h6 M8 12h13m-5-5 5 5-5 5"/></svg>Logout</button></form>
 </nav>
@@ -90,6 +109,7 @@
 @endauth
 <main class="{{ $user?'workspace':'signin' }}">
 <div class="page">
+<button hidden type="button" id="install-app" class="soft">Install app</button>
 @if($errors->any())<div role="alert" data-kind="{{ $errors->has('timer') ? 'timer' : 'error' }}" class="notice bg-red-50 text-red-800">{{ $errors->first() }}</div>@endif
 @if(session('status'))<div role="status" class="notice bg-emerald-50 text-emerald-800">{{ session('status') }}</div>@endif
 @yield('content')
